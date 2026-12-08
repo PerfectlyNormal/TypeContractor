@@ -89,6 +89,12 @@ var buildZodSchemasOptions = new Option<bool>("--build-zod-schemas")
 	Description = "Enable experimental support for Zod schemas alongside generated types.",
 };
 
+var zodEnumTypeOptions = new Option<ZodEnumType?>("--zod-enum-type")
+{
+	DefaultValueFactory = (arg) => config.GetEnum("zod-enum-type", ZodEnumType.StringArray),
+	Description = "What kind of enums to generate when Zod is enabled.",
+};
+
 var generateApiClientsOptions = new Option<bool>("--generate-api-clients")
 {
 	DefaultValueFactory = (arg) => config.GetBoolean("generate-api-clients", false),
@@ -126,6 +132,7 @@ rootCommand.Options.Add(packsOptions);
 rootCommand.Options.Add(dotnetVersionOptions);
 rootCommand.Options.Add(logLevelOptions);
 rootCommand.Options.Add(buildZodSchemasOptions);
+rootCommand.Options.Add(zodEnumTypeOptions);
 rootCommand.Options.Add(generateApiClientsOptions);
 rootCommand.Options.Add(apiClientsTemplateOptions);
 rootCommand.Options.Add(casingOptions);
@@ -166,6 +173,7 @@ rootCommand.SetAction(async (parseResult, cancellationToken) =>
 	var dotnetVersionValue = parseResult.GetValue(dotnetVersionOptions);
 	var logLevelValue = parseResult.GetValue(logLevelOptions);
 	var buildZodSchemasValue = parseResult.GetValue(buildZodSchemasOptions);
+	var zodEnumTypeValue = parseResult.GetValue(zodEnumTypeOptions);
 	var generateApiClientsValue = parseResult.GetValue(generateApiClientsOptions);
 	var apiClientsTemplateValue = parseResult.GetValue(apiClientsTemplateOptions)!;
 	var casingValue = parseResult.GetValue(casingOptions);
@@ -184,6 +192,7 @@ rootCommand.SetAction(async (parseResult, cancellationToken) =>
 								  packsPathValue,
 								  dotnetVersionValue,
 								  buildZodSchemasValue,
+								  zodEnumTypeValue,
 								  generateApiClientsValue,
 								  apiClientsTemplateValue,
 								  casingValue,

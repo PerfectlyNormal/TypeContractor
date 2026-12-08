@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+* Configurable enums in Zod (`--zod-enum-type`). Defaults to `StringArray` to
+  keep the existing behavior. Adds `TypeScriptEnum` to use the TypeScript enums
+  directly. See https://zod.dev/api?id=enums#enums for more details.
+
 ## [0.23.0] - 2026-10-11
 
 ### Added

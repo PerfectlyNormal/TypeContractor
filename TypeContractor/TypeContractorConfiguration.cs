@@ -19,6 +19,7 @@ public class TypeContractorConfiguration
 	private string? _apiClientTemplate;
 	private Casing? _casing;
 	private LineEndings? _lineEndings;
+	private ZodEnumType? _zodEnumType;
 
 	public IReadOnlyDictionary<string, string> TypeMaps => _map;
 	public IReadOnlyList<string> Suffixes => _suffixes.AsReadOnly();
@@ -28,11 +29,13 @@ public class TypeContractorConfiguration
 	public string OutputPath => _outputPath ?? throw new InvalidOperationException("Output path is not configured");
 	public string? RelativeRoot { get; private set; }
 	public bool BuildZodSchemas { get; private set; }
+
 	public bool GenerateApiClients => _apiClients.Count != 0;
 	public IReadOnlyList<ApiClient> ApiClients => _apiClients.AsReadOnly();
 	public string ApiClientTemplate => _apiClientTemplate ?? "aurelia";
 	public Casing Casing => _casing ?? Casing.Kebab;
 	public LineEndings LineEndings => _lineEndings ?? LineEndings.CrLf;
+	public ZodEnumType ZodEnumType => _zodEnumType ?? ZodEnumType.StringArray;
 
 	/// <summary>
 	/// Set up a default configuration using <see cref="AddDefaultSuffixes"/> and <see cref="AddDefaultTypeMaps"/>
@@ -277,9 +280,10 @@ public class TypeContractorConfiguration
 	/// Enable generation of Zod schemas alongside the generated types.
 	/// </summary>
 	/// <returns>The configuration object for continued chaining</returns>
-	public TypeContractorConfiguration EnableZodSchemas()
+	public TypeContractorConfiguration EnableZodSchemas(ZodEnumType? enumTypes)
 	{
 		BuildZodSchemas = true;
+		_zodEnumType = enumTypes;
 
 		return this;
 	}

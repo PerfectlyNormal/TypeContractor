@@ -11,7 +11,7 @@ public class TypeScriptWriter(string outputPath, LineEndings lineEndings)
 	private static readonly Encoding _utf8WithoutBom = new UTF8Encoding(encoderShouldEmitUTF8Identifier: false);
 	private readonly StringBuilder _builder = new();
 
-	public string Write(OutputType outputType, IEnumerable<OutputType> allTypes, bool buildZodSchema)
+	public string Write(OutputType outputType, IEnumerable<OutputType> allTypes, bool buildZodSchema, ZodEnumType zodEnumType)
 	{
 		ArgumentNullException.ThrowIfNull(outputType);
 
@@ -21,7 +21,7 @@ public class TypeScriptWriter(string outputPath, LineEndings lineEndings)
 		BuildImports(outputType, allTypes, buildZodSchema);
 		BuildExport(outputType);
 		if (buildZodSchema)
-			ZodSchemaWriter.Write(outputType, allTypes, _builder);
+			ZodSchemaWriter.Write(outputType, allTypes, _builder, zodEnumType);
 
 		var directory = Path.Combine(outputPath, outputType.ContractedType.Folder.Path);
 		var filePath = Path.Combine(directory, $"{outputType.FileName}.ts");
