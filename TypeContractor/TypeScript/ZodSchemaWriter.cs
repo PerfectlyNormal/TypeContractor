@@ -9,14 +9,30 @@ namespace TypeContractor.TypeScript
 	{
 		public const string LibraryImport = "import { z } from 'zod';";
 
-		public static void Write(OutputType type, IEnumerable<OutputType> allTypes, StringBuilder builder)
+		public static void Write(OutputType type, IEnumerable<OutputType> allTypes, StringBuilder builder, ZodEnumType zodEnumType)
 		{
 			builder.AppendLine("");
 
 			if (type.IsEnum)
 			{
-				var members = (type.EnumMembers ?? Enumerable.Empty<OutputEnumMember>()).Select(x => $"\"{x.DestinationName}\"");
-				builder.AppendLine(CultureInfo.InvariantCulture, $"export const {type.Name}Enum = z.enum([{string.Join(", ", members)}]);");
+				string enumContents;
+
+				switch (zodEnumType)
+				{
+					case ZodEnumType.StringArray:
+						var members = (type.EnumMembers ?? Enumerable.Empty<OutputEnumMember>()).Select(x => $"\"{x.DestinationName}\"");
+						enumContents = $"[{string.Join(", ", members)}]";
+						break;
+
+					case ZodEnumType.TypeScriptEnum:
+						enumContents = type.Name;
+						break;
+
+					default:
+						throw new ArgumentOutOfRangeException(nameof(zodEnumType), zodEnumType, "Unexpected value of ZodEnumType enumeration");
+				}
+
+				builder.AppendLine(CultureInfo.InvariantCulture, $"export const {type.Name}Enum = z.enum({enumContents});");
 				builder.AppendLine(CultureInfo.InvariantCulture, $"export type {type.Name}EnumType = z.infer<typeof {type.Name}Enum>;");
 			}
 			else

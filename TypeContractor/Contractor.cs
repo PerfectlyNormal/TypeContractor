@@ -93,7 +93,7 @@ public class Contractor
 			{
 				try
 				{
-					var filePath = writer.Write(type, outputTypes, Configuration.BuildZodSchemas);
+					var filePath = writer.Write(type, outputTypes, Configuration.BuildZodSchemas, Configuration.ZodEnumType);
 					generatedFiles.Add(filePath);
 				}
 				catch (TypeScriptReferenceException ex)

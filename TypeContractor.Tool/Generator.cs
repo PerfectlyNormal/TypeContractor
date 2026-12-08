@@ -20,6 +20,7 @@ internal class Generator
 	private readonly string _packPath;
 	private readonly int _dotnetVersion;
 	private readonly bool _buildZodSchemas;
+	private readonly ZodEnumType? _zodEnumType;
 	private readonly bool _generateApiClients;
 	private readonly string _apiClientTemplate;
 	private readonly Casing? _casing;
@@ -37,6 +38,7 @@ internal class Generator
 					 string packsPath,
 					 int dotnetVersion,
 					 bool buildZodSchemas,
+					 ZodEnumType? zodEnumType,
 					 bool generateApiClients,
 					 string apiClientTemplate,
 					 Casing? casing,
@@ -54,6 +56,7 @@ internal class Generator
 		_packPath = packsPath;
 		_dotnetVersion = dotnetVersion;
 		_buildZodSchemas = buildZodSchemas;
+		_zodEnumType = zodEnumType;
 		_generateApiClients = generateApiClients;
 		_apiClientTemplate = apiClientTemplate;
 		_casing = casing;
@@ -207,7 +210,7 @@ internal class Generator
 			configuration = configuration.SetRelativeRoot(_relativeRoot);
 
 		if (_buildZodSchemas)
-			configuration = configuration.EnableZodSchemas();
+			configuration = configuration.EnableZodSchemas(_zodEnumType);
 
 		if (_strip is not null)
 			foreach (var strip in _strip)
